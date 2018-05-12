@@ -18,7 +18,7 @@
 ## Producing the burst bit strings
 
 	echo $cfile $arfcn $slot
-	bitstringsXS 
+	bitstringsXS $cfile $arfcn $slot
 
 ## Generating the XORs
 
