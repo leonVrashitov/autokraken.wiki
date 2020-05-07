@@ -1,4 +1,4 @@
-## Extracting the timeslots from all the non-GPRS `Immediate Assignment`s
+Extract the timeslot and subslot from `Immediate Assignment`s
 
 	cfile=
 	arfcn=
@@ -8,19 +8,19 @@
 	parse.py 0C $cfile.0C.json
 	slot=
 
-## Finding empty frames around the `Ciphering Mode Command`
+Look for idling frames around the `Ciphering Mode Command`
 
 	echo $cfile $arfcn $slot
 	jsonXS $cfile $arfcn $slot
 	parse.py XS $cfile.${slot}S.json
 	plainframe=
 
-## Producing the burst bit strings
+Produce the burst bit strings
 
 	echo $cfile $arfcn $slot
 	bitstringsXS $cfile $arfcn $slot
 
-## Generating the XORs
+Generate the XORs
 
 	echo $cfile $slot $plainframe
 	#./getemptyframeplain $cfile.${slot}S $plainframe
